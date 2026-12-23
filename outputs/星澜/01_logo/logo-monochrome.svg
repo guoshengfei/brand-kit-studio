@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="星澜 黑白单色标志">
+  <rect width="640" height="200" fill="#FFFFFF"/>
+  <g transform="translate(16,0)">
+    <polygon points="100,26 168,140 32,140" fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round"/>
+    <polygon points="100,58 140,130 60,130" fill="#111111" opacity="0.85"/>
+    <circle cx="100" cy="108" r="12" fill="#111111"/>
+    <line x1="100" y1="26" x2="100" y2="58" stroke="#111111" stroke-width="4"/></g>
+  <text x="248" y="112" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC',sans-serif" font-size="58" font-weight="700" letter-spacing="4" fill="#111111">星澜</text>
+</svg>
