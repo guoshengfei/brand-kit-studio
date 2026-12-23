@@ -28,6 +28,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -527,8 +528,18 @@ def load_token(explicit: str | None = None) -> str:
     raise RuntimeError("未找到 GitHub 令牌：请设置 GITHUB_TOKEN 或传入 --token")
 
 
+def encode_api_path(path: str) -> str:
+    """对 API 路径中的非 ASCII 段（如中文目录名）做百分号编码，保留结构与查询串。"""
+    if "?" in path:
+        route, query = path.split("?", 1)
+        query = "?" + query
+    else:
+        route, query = path, ""
+    return "/".join(urllib.parse.quote(seg, safe="") for seg in route.split("/")) + query
+
+
 def gh_api(method: str, path: str, token: str, body: dict[str, Any] | None = None) -> Any:
-    url = "https://api.github.com" + path
+    url = "https://api.github.com" + encode_api_path(path)
     data = json.dumps(body).encode("utf-8") if body is not None else None
     headers = {
         "Accept": "application/vnd.github+json",
