@@ -11,7 +11,7 @@
     <polygon points="100,48 142,72 142,128 100,152 58,128 58,72" fill="#CA8A04" opacity="0.22"/>
     <path d="M74 112 L92 128 L128 82" fill="none" stroke="#172554" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="100" cy="100" r="4" fill="#38BDF8"/></g>
-  <text x="248" y="108" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="58" font-weight="700" letter-spacing="4" fill="#0B1224">ritch4bitch</text>
-  <line x1="250" y1="126" x2="540" y2="126" stroke="#38BDF8" stroke-width="3"/>
+  <text x="248" y="108" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="46" font-weight="700" letter-spacing="2" fill="#0B1224">ritch4bitch</text>
+  <line x1="250" y1="126" x2="583" y2="126" stroke="#38BDF8" stroke-width="3"/>
   <text x="250" y="154" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="16" letter-spacing="6" fill="#172554">BRAND · DESIGN · FUTURE</text>
 </svg>
