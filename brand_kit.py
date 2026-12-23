@@ -711,11 +711,12 @@ def gh_api(method: str, path: str, token: str, body: dict[str, Any] | None = Non
         raise RuntimeError(f"GitHub API {method} {path} 失败（HTTP {e.code}）：{msg[:400]}") from e
 
 
-def ensure_private_repo(owner: str, repo: str, token: str) -> None:
+def ensure_repo(owner: str, repo: str, token: str) -> None:
+    """确保目标仓库存在；新建时默认私有，已存在的公开仓库允许提交并给出提示。"""
     try:
         info = gh_api("GET", f"/repos/{owner}/{repo}", token)
         if info.get("private") is not True:
-            raise RuntimeError(f"仓库 {owner}/{repo} 已存在且不是私人仓库；为保护品牌资产，已中止提交。")
+            print(f"[github] 目标仓库 {owner}/{repo} 为公开仓库，提交内容将公开可见")
     except RuntimeError as e:
         if "HTTP 404" not in str(e):
             raise
@@ -756,7 +757,7 @@ def publish_assets(
     token: str,
     include_toolkit: bool = True,
 ) -> int:
-    ensure_private_repo(owner, repo, token)
+    ensure_repo(owner, repo, token)
     payloads: list[tuple[str, Path]] = []
 
     if include_toolkit:

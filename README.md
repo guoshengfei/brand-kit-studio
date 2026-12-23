@@ -1,19 +1,21 @@
 # brand-kit-studio · 品牌一条龙服务
 
-> 输入一个关键字，自动生成 **Logo、广告语、宣传方式、商标申请、专利申请** 五类资产，并可一键提交到你的 GitHub 私人仓库。
+> 输入一个关键字，自动生成 **Logo、广告语、宣传方式、商标申请、专利申请** 五类资产，并可一键提交到你的 GitHub 仓库。
 
 ## 快速开始
 
 ```bash
 # 1. 仅生成到本地 outputs/<关键字>/
-python3 brand_kit.py generate "星澜" --industry 精品咖啡 --tone 高端
+python3 brand_kit.py generate "poor2ritch" --industry 精品咖啡 --tone 高端
 
-# 2. 生成并一键提交到私人仓库 brand-kit-studio
-python3 brand_kit.py run "星澜" --industry 精品咖啡 --tone 高端
+# 2. 生成并一键提交到仓库 brand-kit-studio
+python3 brand_kit.py run "poor2ritch" --industry 精品咖啡 --tone 高端
 
 # 3. 对已生成的资产包单独重新提交
-python3 brand_kit.py publish "星澜"
+python3 brand_kit.py publish "poor2ritch"
 ```
+
+仓库内 `outputs/poor2ritch/` 为随附的完整示例资产包。
 
 参数说明：
 
@@ -54,8 +56,8 @@ python3 brand_kit.py publish "星澜"
 
 ## 仓库与权限
 
-- 目标仓库默认**强制为私人仓库**：若同名仓库已存在但为公开，程序会中止提交，避免品牌资产外泄。
-- 若仓库不存在，自动创建私人仓库（`auto_init: true`）。
+- 本仓库现已**开源（public）**，向本仓库提交的内容将公开可见，请勿提交含敏感信息的品牌资产。
+- 若目标仓库不存在，程序仍默认创建**私人仓库**（`auto_init: true`），避免首次使用时资产外泄。
 - 令牌读取优先级：`--token` > 环境变量 `GITHUB_TOKEN` > `~/.git-credentials` 中的 `gho_` / `ghp_` / `github_pat_` 令牌，需具备 `repo` 权限。
 
 ## 开源资源整合
@@ -69,3 +71,7 @@ python3 brand_kit.py publish "星澜"
 3. 专利申请须通过「专利业务办理系统」（cponline.cnipa.gov.cn）或备案专利代理师办理，技术方案须真实完整且具备新颖性、创造性、实用性。
 4. 广告文案须符合《中华人民共和国广告法》，商标图样与字体、图片、音乐素材需确认商用授权。
 5. 官方规费、分类版本与审查周期以国家知识产权局最新公告为准。
+
+## 许可证
+
+本项目采用 [MIT License](LICENSE)。第三方数据与资料来源及各自许可见 `OPEN_SOURCE.md`。

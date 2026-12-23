@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="ritch4bitch 黑白单色标志">
-  <rect width="640" height="200" fill="#FFFFFF"/>
-  <g transform="translate(16,0)">
-    <polygon points="100,24 164,62 164,138 100,176 36,138 36,62" fill="none" stroke="#111111" stroke-width="8" stroke-linejoin="round"/>
-    <polygon points="100,48 142,72 142,128 100,152 58,128 58,72" fill="#111111" opacity="0.22"/>
-    <path d="M74 112 L92 128 L128 82" fill="none" stroke="#111111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="100" cy="100" r="4" fill="#111111"/></g>
-  <text x="248" y="112" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC',sans-serif" font-size="46" font-weight="700" letter-spacing="2" fill="#111111">ritch4bitch</text>
-</svg>
