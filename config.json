@@ -1,0 +1,18 @@
+{
+  "service_name": "brand-kit-studio",
+  "version": "1.0.0",
+  "owner": "guoshengfei",
+  "repo": "brand-kit-studio",
+  "private": true,
+  "branch": "main",
+  "default_tone": "通用",
+  "tones": ["通用", "高端", "年轻", "科技", "温暖"],
+  "assets": [
+    "01_logo",
+    "02_slogan.md",
+    "03_promotion.md",
+    "04_trademark.md",
+    "05_patent.md"
+  ],
+  "token_sources": ["--token", "GITHUB_TOKEN", "~/.git-credentials"]
+}
