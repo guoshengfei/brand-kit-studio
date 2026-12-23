@@ -1,0 +1,27 @@
+{
+  "keyword": "星澜",
+  "industry": "精品咖啡",
+  "tone": "高端",
+  "generated_at": "2026-12-23T03:41:33.814546+00:00",
+  "palette": {
+    "name": "雾蓝瓷白",
+    "primary": "#1E40AF",
+    "secondary": "#60A5FA",
+    "accent": "#F472B6",
+    "ink": "#111C33",
+    "bg": "#F7FAFF"
+  },
+  "motif": "prism",
+  "seed": 11936852216260665551,
+  "files": [
+    "01_logo/LOGO_SPEC.md",
+    "01_logo/logo-icon.svg",
+    "01_logo/logo-monochrome.svg",
+    "01_logo/logo-primary.svg",
+    "02_slogan.md",
+    "03_promotion.md",
+    "04_trademark.md",
+    "05_patent.md",
+    "README.md"
+  ]
+}
