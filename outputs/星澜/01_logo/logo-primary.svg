@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="星澜 主标志">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7FAFF"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="200" rx="20" fill="url(#bg)"/>
+  <g transform="translate(16,0)">
+    <polygon points="100,26 168,140 32,140" fill="none" stroke="#1E40AF" stroke-width="9" stroke-linejoin="round"/>
+    <polygon points="100,58 140,130 60,130" fill="#60A5FA" opacity="0.85"/>
+    <circle cx="100" cy="108" r="12" fill="#F472B6"/>
+    <line x1="100" y1="26" x2="100" y2="58" stroke="#F472B6" stroke-width="4"/></g>
+  <text x="248" y="108" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="58" font-weight="700" letter-spacing="4" fill="#111C33">星澜</text>
+  <line x1="250" y1="126" x2="540" y2="126" stroke="#F472B6" stroke-width="3"/>
+  <text x="250" y="154" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="16" letter-spacing="6" fill="#1E40AF">BRAND · DESIGN · FUTURE</text>
+</svg>
