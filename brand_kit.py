@@ -305,11 +305,134 @@ def make_promotion(keyword: str, industry: str, tone: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 4. 商标申请材料包
+# 4. 商标申请材料包（整合官方区分表 NCL13-2026 真实数据）
 # ---------------------------------------------------------------------------
+
+NICE_DATA = BASE_DIR / "data" / "nice_classes.jsonl"
+
+# 行业关键词 -> 候选尼斯大类（用于无精确字面命中时的兜底建议）
+INDUSTRY_CLASS_HINTS: dict[str, list[str]] = {
+    "咖啡": ["30", "43", "35"], "茶": ["30", "43", "35"], "餐饮": ["43", "35", "30"],
+    "食品": ["30", "29", "35"], "服装": ["25", "35", "18"], "鞋": ["25", "35"],
+    "软件": ["09", "42", "35"], "互联网": ["42", "35", "09"], "科技": ["42", "09", "35"],
+    "教育": ["41", "42", "35"], "培训": ["41", "35"], "内容": ["41", "35", "09"],
+    "美妆": ["03", "35", "44"], "护肤": ["03", "35", "44"], "医疗": ["44", "05", "10"],
+    "健康": ["44", "05", "30"], "家居": ["20", "35", "21"], "家具": ["20", "35"],
+    "珠宝": ["14", "35"], "金融": ["36", "35", "42"], "地产": ["36", "37", "35"],
+    "旅游": ["39", "43", "35"], "物流": ["39", "35"], "汽车": ["12", "37", "35"],
+    "母婴": ["25", "28", "35"], "宠物": ["31", "44", "35"], "健身": ["41", "44", "25"],
+    "文化": ["41", "35", "16"], "出版": ["16", "41", "35"], "广告": ["35", "41"],
+    "农业": ["31", "29", "35"], "环保": ["40", "42", "37"], "建筑": ["37", "42", "35"],
+}
+
+
+def load_nice_data() -> tuple[dict[str, str], dict[str, str], list[dict[str, str]]]:
+    """读取 data/nice_classes.jsonl，返回 (classes, groups, items)。"""
+    if not NICE_DATA.exists():
+        return {}, {}, []
+    classes: dict[str, str] = {}
+    groups: dict[str, str] = {}
+    items: list[dict[str, str]] = []
+    with NICE_DATA.open(encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            t = row.get("type")
+            if t == "class":
+                classes[row["code"]] = row["name"]
+            elif t == "group":
+                groups[row["code"]] = row["name"]
+            elif t == "item":
+                items.append({"code": row["code"], "name": row["name"], "parentCode": row.get("parentCode", "")})
+    return classes, groups, items
+
+
+def nice_lookup(text: str, top_n: int = 5) -> list[dict[str, Any]]:
+    """按关键词在官方区分表中检索命中项目，按大类聚合返回。"""
+    classes, groups, items = load_nice_data()
+    if not items:
+        return []
+    terms = [t.strip() for t in text.replace(",", " ").replace("，", " ").split() if t.strip()]
+    # 中文二元组扩展：提高「精品咖啡」命中「咖啡」等子串的概率
+    expanded: list[str] = []
+    for term in terms:
+        expanded.append(term)
+        if any("\u4e00" <= ch <= "\u9fff" for ch in term):
+            for n in (2, 3):
+                for i in range(len(term) - n + 1):
+                    sub = term[i:i + n]
+                    if sub not in expanded:
+                        expanded.append(sub)
+    # 行业词兜底
+    for key, codes in INDUSTRY_CLASS_HINTS.items():
+        if key in text and key not in expanded:
+            expanded.append(key)
+
+    hits_by_class: dict[str, list[dict[str, str]]] = {}
+    for it in items:
+        name = it["name"]
+        matched = [t for t in expanded if t and t in name]
+        if matched:
+            cls = it["parentCode"][:2] if it["parentCode"] else it["code"][:2]
+            score = max(len(t) for t in matched)
+            hits_by_class.setdefault(cls, []).append({"code": it["code"], "name": name, "score": score, "group": it["parentCode"]})
+
+    # 行业兜底补足
+    for key, codes in INDUSTRY_CLASS_HINTS.items():
+        if key in text:
+            for cls in codes:
+                hits_by_class.setdefault(cls, [])
+
+    ranked = sorted(
+        hits_by_class.items(),
+        key=lambda kv: (len(kv[1]), sum(x.get("score", 0) for x in kv[1])),
+        reverse=True,
+    )[:top_n]
+
+    result = []
+    for cls, hits in ranked:
+        samples = sorted(hits, key=lambda x: (-x.get("score", 0), x["code"]))[:3]
+        title = classes.get(cls, "")
+        if len(title) > 60:
+            title = title[:60] + "…"
+        result.append({
+            "class": cls,
+            "title": title,
+            "match_count": len(hits),
+            "samples": [{"code": s["code"], "name": s["name"], "group": s["group"]} for s in samples],
+        })
+    return result
+
 
 def make_trademark(keyword: str, industry: str) -> str:
     ind = industry or "实际经营业务"
+    lookups = nice_lookup(f"{ind} {keyword}")
+    if lookups:
+        table = "\n".join(
+            f"| 第 {r['class']} 类 | {r['title']} | {r['match_count']} | "
+            + "；".join(f"`{s['code']}` {s['name']}" for s in r["samples"])
+            + " |"
+            for r in lookups
+        )
+        nice_section = f"""
+### 官方区分表检索结果（NCL13-2026）
+
+> 以下条目来自整合的开源数据 `data/nice_classes.jsonl`（中国《类似商品和服务区分表》NCL13-2026，
+> MIT 许可，源自 `roy-tian/cn-trademarks`），按「{ind}」关键词自动匹配生成，供缩小选类范围参考。
+> **自动匹配仅为辅助，正式选类必须由代理人结合官方全文与类似群交叉检索确认。**
+
+| 候选大类 | 类别标题（节选） | 命中条目数 | 命中商品/服务项目示例（编号 + 名称） |
+|---|---|---:|---|
+{table}
+"""
+    else:
+        nice_section = ""
+
     return f"""# {keyword} · 商标注册申请材料包
 
 > **重要声明**：本文档为申请前的**材料准备与流程指引**，不构成法律意见，也不等于已完成商标申请。
@@ -338,7 +461,7 @@ def make_trademark(keyword: str, industry: str) -> str:
 | 第 9 类 | 可下载软件、App、电子设备 | 软件产品/硬件 |
 
 针对「{ind}」，建议优先核定 **1 个核心类别 + 2–3 个关联防御类别**。
-
+{nice_section}
 ## 三、申请前必做：近似检索清单
 1. 在中国商标网「商标近似查询」按**文字 + 图形要素**检索 {keyword} 在拟报类别的在先商标。
 2. 检索同音、近形、含 {keyword} 的引证商标，评估驳回复审风险。
