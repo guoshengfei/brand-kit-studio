@@ -42,6 +42,8 @@ python3 brand_kit.py publish "星澜"
 ## 设计机制
 
 - **确定性设计系统**：以关键字的 SHA-256 作为种子，稳定派生配色方案（8 套）与构图母题（轨道 / 棱镜 / 波浪 / 叶脉 / 网格 / 徽章），同一关键字重复生成结果一致，便于版本管理。
+- **官方商标区分表检索**：整合中国《类似商品和服务区分表》NCL13-2026 全量数据（45 类 / 492 类似群 / 12,517 条目，MIT 许可），`04_trademark.md` 会按行业关键词自动检索命中的大类、类似群与项目编号，辅助选类。
+- **开源方法论加持**：内置 Logo 设计方法论摘录、29 个品牌技能模块映射与可商用免费字体索引（见 `references/`），并支持 `prompts/ai_enhance.md` 的 AI 深度定制。
 - **矢量优先**：Logo 输出为 SVG，可无损缩放、可直接编辑，且黑白单色稿符合商标图样申报习惯。
 - **零依赖**：仅使用 Python 标准库，无需安装任何第三方包，也不需要 LLM API Key 即可离线运行。
 
@@ -55,6 +57,10 @@ python3 brand_kit.py publish "星澜"
 - 目标仓库默认**强制为私人仓库**：若同名仓库已存在但为公开，程序会中止提交，避免品牌资产外泄。
 - 若仓库不存在，自动创建私人仓库（`auto_init: true`）。
 - 令牌读取优先级：`--token` > 环境变量 `GITHUB_TOKEN` > `~/.git-credentials` 中的 `gho_` / `ghp_` / `github_pat_` 令牌，需具备 `repo` 权限。
+
+## 开源资源整合
+
+已扫描并整合 GitHub 开源项目：中国商标区分表数据（`roy-tian/cn-trademarks`）、Logo 设计方法论（`kaankiziltug/logo-design-skill`）、品牌技能体系（`arnabbagxd/Brand-building-skills`）、可商用字体索引（`jaywcjlove/free-font`）等，详见 `OPEN_SOURCE.md` 与 `references/`。所有第三方数据均遵守其 MIT / CC0 / OFL 等许可证。
 
 ## 重要法律与合规声明
 
