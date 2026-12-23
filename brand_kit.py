@@ -126,17 +126,30 @@ def motif_shapes(motif: str, p: dict[str, str]) -> str:
 
 def make_logo_primary(keyword: str, ds: dict[str, Any]) -> str:
     p = ds["palette"]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="{esc(keyword)} 主标志">
+    # 按字符宽度自适应字号与画布，避免长英文/长品牌名溢出
+    cjk = sum(1 for ch in keyword if "\u4e00" <= ch <= "\u9fff")
+    ascii_chars = len(keyword) - cjk
+    font_size = 58
+    letter_spacing = 4
+    text_w = cjk * font_size + ascii_chars * font_size * 0.62 + max(len(keyword) - 1, 0) * letter_spacing
+    avail = 640 - 248 - 40
+    if text_w > avail:
+        font_size = max(28, int(font_size * avail / text_w))
+        letter_spacing = 2
+        text_w = cjk * font_size + ascii_chars * font_size * 0.62 + max(len(keyword) - 1, 0) * letter_spacing
+    width = max(640, int(248 + text_w + 40))
+    line_end = min(width - 40, 250 + max(290, int(text_w)))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 200" width="{width}" height="200" role="img" aria-label="{esc(keyword)} 主标志">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="{p['bg']}"/>
       <stop offset="100%" stop-color="#FFFFFF"/>
     </linearGradient>
   </defs>
-  <rect width="640" height="200" rx="20" fill="url(#bg)"/>
+  <rect width="{width}" height="200" rx="20" fill="url(#bg)"/>
   <g transform="translate(16,0)">{motif_shapes(ds['motif'], p)}</g>
-  <text x="248" y="108" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="58" font-weight="700" letter-spacing="4" fill="{p['ink']}">{esc(keyword)}</text>
-  <line x1="250" y1="126" x2="540" y2="126" stroke="{p['accent']}" stroke-width="3"/>
+  <text x="248" y="108" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="{font_size}" font-weight="700" letter-spacing="{letter_spacing}" fill="{p['ink']}">{esc(keyword)}</text>
+  <line x1="250" y1="126" x2="{line_end}" y2="126" stroke="{p['accent']}" stroke-width="3"/>
   <text x="250" y="154" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="16" letter-spacing="6" fill="{p['primary']}">BRAND · DESIGN · FUTURE</text>
 </svg>
 """
@@ -154,10 +167,21 @@ def make_logo_icon(keyword: str, ds: dict[str, Any]) -> str:
 def make_logo_mono(keyword: str, ds: dict[str, Any]) -> str:
     """黑白单色标：符合商标图样常要求的黑白稿，便于后续指定颜色保护"""
     black = "#111111"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="{esc(keyword)} 黑白单色标志">
-  <rect width="640" height="200" fill="#FFFFFF"/>
+    cjk = sum(1 for ch in keyword if "\u4e00" <= ch <= "\u9fff")
+    ascii_chars = len(keyword) - cjk
+    font_size = 58
+    letter_spacing = 4
+    text_w = cjk * font_size + ascii_chars * font_size * 0.62 + max(len(keyword) - 1, 0) * letter_spacing
+    avail = 640 - 248 - 40
+    if text_w > avail:
+        font_size = max(28, int(font_size * avail / text_w))
+        letter_spacing = 2
+        text_w = cjk * font_size + ascii_chars * font_size * 0.62 + max(len(keyword) - 1, 0) * letter_spacing
+    width = max(640, int(248 + text_w + 40))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 200" width="{width}" height="200" role="img" aria-label="{esc(keyword)} 黑白单色标志">
+  <rect width="{width}" height="200" fill="#FFFFFF"/>
   <g transform="translate(16,0)">{motif_shapes(ds['motif'], {'primary': black, 'secondary': black, 'accent': black})}</g>
-  <text x="248" y="112" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC',sans-serif" font-size="58" font-weight="700" letter-spacing="4" fill="{black}">{esc(keyword)}</text>
+  <text x="248" y="112" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC',sans-serif" font-size="{font_size}" font-weight="700" letter-spacing="{letter_spacing}" fill="{black}">{esc(keyword)}</text>
 </svg>
 """
 
@@ -411,7 +435,7 @@ def nice_lookup(text: str, top_n: int = 5) -> list[dict[str, Any]]:
 
 def make_trademark(keyword: str, industry: str) -> str:
     ind = industry or "实际经营业务"
-    lookups = nice_lookup(f"{ind} {keyword}")
+    lookups = nice_lookup(ind) if industry.strip() else []
     if lookups:
         table = "\n".join(
             f"| 第 {r['class']} 类 | {r['title']} | {r['match_count']} | "
@@ -431,7 +455,12 @@ def make_trademark(keyword: str, industry: str) -> str:
 {table}
 """
     else:
-        nice_section = ""
+        nice_section = (
+            "\n### 官方区分表检索结果（NCL13-2026）\n\n"
+            "> 未指定 `--industry` 行业参数，已跳过自动选类检索以避免误匹配。\n"
+            "> 运行时加上 `--industry <行业>`（如 `--industry 精品咖啡`）即可按官方区分表"
+            "自动匹配候选大类、类似群与项目编号。\n"
+        )
 
     return f"""# {keyword} · 商标注册申请材料包
 
