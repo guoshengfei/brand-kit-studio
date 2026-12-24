@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="poor2ritch 动态图形标志">
+  <rect width="200" height="200" rx="36" fill="#0F766E">
+    <animate attributeName="fill" values="#0F766E;#14B8A6;#0F766E" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <g>
+    <polygon points="100,24 164,62 164,138 100,176 36,138 36,62" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+    <polygon points="100,48 142,72 142,128 100,152 58,128 58,72" fill="#14B8A6" opacity="0.22"/>
+    <path d="M74 112 L92 128 L128 82" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="100" cy="100" r="4" fill="#EAB308"/><animateTransform attributeName="transform" type="rotate" values="0 100 100; 3 100 100; 0 100 100; -3 100 100; 0 100 100" dur="6s" repeatCount="indefinite"/></g>
+  <circle cx="100" cy="100" r="3" fill="#EAB308" opacity="0">
+    <animate attributeName="r" values="3;9;3" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.55;0" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>

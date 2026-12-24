@@ -1,7 +1,7 @@
 # poor2ritch · 交付清单
 
-> 关键字改名后的端到端生成与交付记录。
-> 仓库：`guoshengfei/brand-kit-studio`（private）｜分支：`main`
+> 关键字改名后的端到端生成与交付记录；后追加动态 Logo 资产。
+> 仓库：`guoshengfei/brand-kit-studio`（public / MIT）｜分支：`main`
 
 ## 生成参数
 | 项目 | 值 |
@@ -13,12 +13,14 @@
 | 构图母题 | `emblem` |
 | 确定性种子 | `11165861378373977476` |
 
-## 交付文件（10 项）
+## 交付文件（12 项）
 | 文件 | 内容 |
 |---|---|
-| `01_logo/logo-primary.svg` | 横版主标（自适应字号 51px，SVG 矢量） |
-| `01_logo/logo-icon.svg` | 方形图形标 |
+| `01_logo/logo-primary.svg` | 横版主标（静态，自适应字号 51px，SVG 矢量） |
+| `01_logo/logo-icon.svg` | 方形图形标（静态） |
 | `01_logo/logo-monochrome.svg` | 黑白单色标（商标图样申报用） |
+| `01_logo/logo-primary-animated.svg` | 横版主标**动态版**（SMIL 动画，无 JS） |
+| `01_logo/logo-icon-animated.svg` | 图形标**动态版**（SMIL 动画，无 JS） |
 | `01_logo/LOGO_SPEC.md` | 配色、留白、最小尺寸与使用规范 |
 | `02_slogan.md` | 主标语 + 8 条分场景备选 |
 | `03_promotion.md` | 三阶段传播策略、渠道矩阵、内容日历、预算与 KPI |
@@ -28,8 +30,8 @@
 | `manifest.json` | 机器可读清单（含设计参数与文件索引） |
 
 ## 校验状态
-- 本地与仓库文件 SHA-1（git blob）逐一比对全部一致；仓库保持 `private: true`。
-- 所有 SVG 通过 XML 解析校验；英文长关键字自适应字号生效，未溢出画布。
+- 本地与仓库文件 SHA-1（git blob）逐一比对全部一致；仓库已开源（public / MIT）。
+- 所有 SVG 通过 XML 解析校验；英文长关键字自适应字号生效，未溢出画布；动态版含 SMIL `<animate>` / `<animateTransform>` 元素，静态三态保持不变供商标申报。
 - `brand_kit.py` 通过 `py_compile`，沿用 ritch4bitch 试跑中修复的三处逻辑，本次无新增缺陷。
 
 ## 合规声明

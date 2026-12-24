@@ -8,11 +8,17 @@
 
 ## 效果预览
 
-随附示例 `poor2ritch`（配色「石墨青灰」／母题 `emblem`）的三态矢量标志：
+随附示例 `poor2ritch`（配色「石墨青灰」／母题 `emblem`）的静态与动态矢量标志：
 
-| 横版主标 | 方形图形标 | 黑白单色标（商标申报用） |
+| 动态主标 ✨ | 动态图形标 ✨ | 静态黑白单色标（商标申报用） |
 |---|---|---|
-| ![主标](outputs/poor2ritch/01_logo/logo-primary.svg) | ![图形标](outputs/poor2ritch/01_logo/logo-icon.svg) | ![单色标](outputs/poor2ritch/01_logo/logo-monochrome.svg) |
+| ![动态主标](outputs/poor2ritch/01_logo/logo-primary-animated.svg) | ![动态图形标](outputs/poor2ritch/01_logo/logo-icon-animated.svg) | ![单色标](outputs/poor2ritch/01_logo/logo-monochrome.svg) |
+
+| 静态主标 | 静态图形标 |
+|---|---|
+| ![主标](outputs/poor2ritch/01_logo/logo-primary.svg) | ![图形标](outputs/poor2ritch/01_logo/logo-icon.svg) |
+
+> 动态版采用 SVG 内嵌 SMIL 动画，无需 JS / 外部依赖，浏览器直接打开或作为 `<img>` 引用即可播放；商标申报请使用静态黑白稿。
 
 完整资产包见 [`outputs/poor2ritch/`](outputs/poor2ritch/README.md)。
 
@@ -47,7 +53,7 @@ python3 brand_kit.py publish "poor2ritch"
 
 | # | 目录 / 文件 | 内容 |
 |---|---|---|
-| 1 | `01_logo/` | 主标、图形标、黑白单色标（SVG 矢量）+ 设计规范（配色、留白、最小尺寸） |
+| 1 | `01_logo/` | 静态三态 + **动态主标/图形标**（SVG 矢量，内嵌 SMIL 动效）+ 设计规范（配色、留白、最小尺寸） |
 | 2 | `02_slogan.md` | 主标语 + 8 条分场景备选广告语 |
 | 3 | `03_promotion.md` | 分阶段传播策略、渠道矩阵、首月内容日历、预算分配、KPI 与合规提示 |
 | 4 | `04_trademark.md` | 商标申请材料包、尼斯分类建议、近似检索清单、官方流程与时限 |

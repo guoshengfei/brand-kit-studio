@@ -19,9 +19,17 @@
 ## 交付文件
 | 文件 | 用途 |
 |---|---|
-| `logo-primary.svg` | 横版主标，用于官网、PPT、物料抬头 |
-| `logo-icon.svg` | 方形图形标，用于 App 图标、头像、周边 |
+| `logo-primary.svg` | 横版主标（静态），用于官网、PPT、物料抬头 |
+| `logo-icon.svg` | 方形图形标（静态），用于 App 图标、头像、周边 |
 | `logo-monochrome.svg` | 黑白单色标，用于**商标黑白图样申报**、印刷单色场景 |
+| `logo-primary-animated.svg` | 横版主标**动态版**（SMIL 动画），用于官网首屏、启动页、社媒动图 |
+| `logo-icon-animated.svg` | 图形标**动态版**（SMIL 动画），用于加载动画、App 开屏、视频角标 |
+
+## 动态版说明
+- 动画采用 SVG 内嵌 **SMIL**（`<animate>` / `<animateTransform>`），**无需 JavaScript、无需外部依赖**，浏览器直接打开或作为 `<img>` 引用即可播放。
+- 动效按母题差异化：轨道持续旋转，波浪上下起伏，叶脉/徽章/棱镜轻摆，叠加字标淡入、装饰线延展与中心脉冲。
+- **商标申报请使用 `logo-monochrome.svg` 静态黑白稿**；动态版仅作展示，不作为申报图样。
+- 如需 GIF / MP4 动图，可用浏览器录制或 `ffmpeg` 对动态 SVG 渲染后转码。
 
 ## 使用规范
 - **安全留白**：图形标四周留白不小于图形宽度的 1/4。

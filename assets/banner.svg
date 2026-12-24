@@ -19,19 +19,25 @@
     <circle cx="1010" cy="200" r="100"/>
   </g>
 
-  <!-- 右侧示例图形标 -->
+  <!-- 右侧示例图形标（含轻量 SMIL 动效） -->
   <g transform="translate(885,95)" filter="url(#shadow)">
     <rect width="210" height="210" rx="40" fill="url(#icon)"/>
-    <polygon points="105,25 172,65 172,145 105,185 38,145 38,65" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
-    <polygon points="105,50 149,75 149,135 105,160 61,135 61,75" fill="#EAB308" opacity="0.25"/>
-    <path d="M78 117 L97 134 L136 86" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="105" cy="105" r="4" fill="#14B8A6"/>
+    <g>
+      <polygon points="105,25 172,65 172,145 105,185 38,145 38,65" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+      <polygon points="105,50 149,75 149,135 105,160 61,135 61,75" fill="#EAB308" opacity="0.25"/>
+      <path d="M78 117 L97 134 L136 86" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <animateTransform attributeName="transform" type="rotate" values="0 105 105; 3 105 105; 0 105 105; -3 105 105; 0 105 105" dur="6s" repeatCount="indefinite"/>
+    </g>
+    <circle cx="105" cy="105" r="4" fill="#14B8A6">
+      <animate attributeName="r" values="4;9;4" dur="3s" repeatCount="indefinite"/>
+    </circle>
   </g>
   <g transform="translate(885,322)">
     <circle cx="14" cy="0" r="10" fill="#0F766E"/>
     <circle cx="44" cy="0" r="10" fill="#14B8A6"/>
     <circle cx="74" cy="0" r="10" fill="#EAB308"/>
     <circle cx="104" cy="0" r="10" fill="#0B2422"/>
+    <animate attributeName="opacity" values="1;0.65;1" dur="4s" repeatCount="indefinite"/>
   </g>
 
   <!-- 左侧文案 -->

@@ -186,6 +186,94 @@ def make_logo_mono(keyword: str, ds: dict[str, Any]) -> str:
 """
 
 
+def motif_anim(motif: str) -> str:
+    """按构图母题返回 SMIL 动画片段（绕 200×200 画布中心运动，无外部依赖）。"""
+    if motif == "orbit":
+        return ('<animateTransform attributeName="transform" type="rotate" '
+                'from="0 100 100" to="360 100 100" dur="18s" repeatCount="indefinite"/>')
+    if motif == "wave":
+        return ('<animateTransform attributeName="transform" type="translate" '
+                'values="0 0; 0 -6; 0 0" dur="3.4s" repeatCount="indefinite"/>')
+    if motif == "leaf":
+        return ('<animateTransform attributeName="transform" type="rotate" '
+                'values="0 100 100; 4 100 100; 0 100 100; -4 100 100; 0 100 100" '
+                'dur="5s" repeatCount="indefinite"/>')
+    if motif == "emblem":
+        return ('<animateTransform attributeName="transform" type="rotate" '
+                'values="0 100 100; 3 100 100; 0 100 100; -3 100 100; 0 100 100" '
+                'dur="6s" repeatCount="indefinite"/>')
+    # prism / grid
+    return ('<animateTransform attributeName="transform" type="rotate" '
+            'values="0 100 100; 5 100 100; 0 100 100; -5 100 100; 0 100 100" '
+            'dur="5.5s" repeatCount="indefinite"/>')
+
+
+def _text_metrics(keyword: str) -> tuple[int, int, int, int]:
+    """返回 (font_size, letter_spacing, text_w, width)，供主标与单色标复用。"""
+    cjk = sum(1 for ch in keyword if "\u4e00" <= ch <= "\u9fff")
+    ascii_chars = len(keyword) - cjk
+    font_size = 58
+    letter_spacing = 4
+    text_w = cjk * font_size + ascii_chars * font_size * 0.62 + max(len(keyword) - 1, 0) * letter_spacing
+    avail = 640 - 248 - 40
+    if text_w > avail:
+        font_size = max(28, int(font_size * avail / text_w))
+        letter_spacing = 2
+        text_w = cjk * font_size + ascii_chars * font_size * 0.62 + max(len(keyword) - 1, 0) * letter_spacing
+    width = max(640, int(248 + text_w + 40))
+    return font_size, letter_spacing, text_w, width
+
+
+def make_logo_animated(keyword: str, ds: dict[str, Any]) -> str:
+    """横版主标动效：母题持续运动 + 字标淡入上浮 + 装饰线延展 + 副标题渐显。"""
+    p = ds["palette"]
+    font_size, letter_spacing, text_w, width = _text_metrics(keyword)
+    line_end = min(width - 40, 250 + max(290, int(text_w)))
+    line_len = line_end - 250
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 200" width="{width}" height="200" role="img" aria-label="{esc(keyword)} 动态主标志">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{p['bg']}">
+        <animate attributeName="stop-color" values="{p['bg']};#FFFFFF;{p['bg']}" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="{width}" height="200" rx="20" fill="url(#bg)"/>
+  <g transform="translate(16,0)"><g>{motif_shapes(ds['motif'], p)}{motif_anim(ds['motif'])}</g></g>
+  <text x="248" y="108" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="{font_size}" font-weight="700" letter-spacing="{letter_spacing}" fill="{p['ink']}" opacity="0">
+    {esc(keyword)}
+    <animate attributeName="opacity" from="0" to="1" dur="0.9s" begin="0.15s" fill="freeze"/>
+    <animateTransform attributeName="transform" type="translate" from="0 14" to="0 0" dur="0.9s" begin="0.15s" fill="freeze"/>
+  </text>
+  <line x1="250" y1="126" x2="{line_end}" y2="126" stroke="{p['accent']}" stroke-width="3" stroke-dasharray="{line_len}" stroke-dashoffset="{line_len}">
+    <animate attributeName="stroke-dashoffset" from="{line_len}" to="0" dur="1.1s" begin="0.35s" fill="freeze"/>
+  </line>
+  <text x="250" y="154" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="16" letter-spacing="6" fill="{p['primary']}" opacity="0">BRAND · DESIGN · FUTURE
+    <animate attributeName="opacity" from="0" to="1" dur="0.9s" begin="0.75s" fill="freeze"/>
+  </text>
+</svg>
+"""
+
+
+def make_logo_icon_animated(keyword: str, ds: dict[str, Any]) -> str:
+    """方形图形标动效：底色呼吸 + 母题持续运动 + 中心点缀脉冲。"""
+    p = ds["palette"]
+    c1, c2, ac = p["primary"], p["accent"], p["secondary"]
+    shades = f"{c1};{p['secondary']};{c1}"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="{esc(keyword)} 动态图形标志">
+  <rect width="200" height="200" rx="36" fill="{c1}">
+    <animate attributeName="fill" values="{shades}" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <g>{motif_shapes(ds['motif'], {'primary': '#FFFFFF', 'secondary': ac, 'accent': c2})}{motif_anim(ds['motif'])}</g>
+  <circle cx="100" cy="100" r="3" fill="{c2}" opacity="0">
+    <animate attributeName="r" values="3;9;3" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.55;0" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>
+"""
+
+
 def make_logo_spec(keyword: str, ds: dict[str, Any]) -> str:
     p = ds["palette"]
     return f"""# {keyword} · Logo 设计规范
@@ -209,9 +297,17 @@ def make_logo_spec(keyword: str, ds: dict[str, Any]) -> str:
 ## 交付文件
 | 文件 | 用途 |
 |---|---|
-| `logo-primary.svg` | 横版主标，用于官网、PPT、物料抬头 |
-| `logo-icon.svg` | 方形图形标，用于 App 图标、头像、周边 |
+| `logo-primary.svg` | 横版主标（静态），用于官网、PPT、物料抬头 |
+| `logo-icon.svg` | 方形图形标（静态），用于 App 图标、头像、周边 |
 | `logo-monochrome.svg` | 黑白单色标，用于**商标黑白图样申报**、印刷单色场景 |
+| `logo-primary-animated.svg` | 横版主标**动态版**（SMIL 动画），用于官网首屏、启动页、社媒动图 |
+| `logo-icon-animated.svg` | 图形标**动态版**（SMIL 动画），用于加载动画、App 开屏、视频角标 |
+
+## 动态版说明
+- 动画采用 SVG 内嵌 **SMIL**（`<animate>` / `<animateTransform>`），**无需 JavaScript、无需外部依赖**，浏览器直接打开或作为 `<img>` 引用即可播放。
+- 动效按母题差异化：轨道持续旋转，波浪上下起伏，叶脉/徽章/棱镜轻摆，叠加字标淡入、装饰线延展与中心脉冲。
+- **商标申报请使用 `logo-monochrome.svg` 静态黑白稿**；动态版仅作展示，不作为申报图样。
+- 如需 GIF / MP4 动图，可用浏览器录制或 `ffmpeg` 对动态 SVG 渲染后转码。
 
 ## 使用规范
 - **安全留白**：图形标四周留白不小于图形宽度的 1/4。
@@ -604,6 +700,8 @@ def build_assets(keyword: str, industry: str, tone: str, out_root: Path) -> Path
         "01_logo/logo-primary.svg": make_logo_primary(keyword, ds),
         "01_logo/logo-icon.svg": make_logo_icon(keyword, ds),
         "01_logo/logo-monochrome.svg": make_logo_mono(keyword, ds),
+        "01_logo/logo-primary-animated.svg": make_logo_animated(keyword, ds),
+        "01_logo/logo-icon-animated.svg": make_logo_icon_animated(keyword, ds),
         "01_logo/LOGO_SPEC.md": make_logo_spec(keyword, ds),
         "02_slogan.md": make_slogan(keyword, industry, tone),
         "03_promotion.md": make_promotion(keyword, industry, tone),
@@ -620,7 +718,7 @@ def build_assets(keyword: str, industry: str, tone: str, out_root: Path) -> Path
 ## 交付清单
 | 目录 / 文件 | 内容 |
 |---|---|
-| `01_logo/` | Logo 主标、图形标、黑白单色标（SVG 矢量）及设计规范 |
+| `01_logo/` | Logo 静态三态 + 动态主标/图形标（SVG 矢量，SMIL 动效）及设计规范 |
 | `02_slogan.md` | 主标语 + 8 条分场景备选广告语 |
 | `03_promotion.md` | 分阶段宣传推广方案、渠道矩阵、内容日历、预算与 KPI |
 | `04_trademark.md` | 商标注册材料包、尼斯分类建议、近似检索清单与官方流程 |

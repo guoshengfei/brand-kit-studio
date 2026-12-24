@@ -2,7 +2,7 @@
   "keyword": "poor2ritch",
   "industry": "",
   "tone": "通用",
-  "generated_at": "2026-12-23T05:56:56.149539+00:00",
+  "generated_at": "2026-12-24T09:55:06.494335+00:00",
   "palette": {
     "name": "石墨青灰",
     "primary": "#0F766E",
@@ -15,8 +15,10 @@
   "seed": 11165861378373977476,
   "files": [
     "01_logo/LOGO_SPEC.md",
+    "01_logo/logo-icon-animated.svg",
     "01_logo/logo-icon.svg",
     "01_logo/logo-monochrome.svg",
+    "01_logo/logo-primary-animated.svg",
     "01_logo/logo-primary.svg",
     "02_slogan.md",
     "03_promotion.md",
