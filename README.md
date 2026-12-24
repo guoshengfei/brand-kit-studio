@@ -1,6 +1,20 @@
 # brand-kit-studio · 品牌一条龙服务
 
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg) ![NCL13--2026](https://img.shields.io/badge/NCL-13--2026-teal.svg)
+
+![brand-kit-studio 宣传横幅](assets/banner.svg)
+
 > 输入一个关键字，自动生成 **Logo、广告语、宣传方式、商标申请、专利申请** 五类资产，并可一键提交到你的 GitHub 仓库。
+
+## 效果预览
+
+随附示例 `poor2ritch`（配色「石墨青灰」／母题 `emblem`）的三态矢量标志：
+
+| 横版主标 | 方形图形标 | 黑白单色标（商标申报用） |
+|---|---|---|
+| ![主标](outputs/poor2ritch/01_logo/logo-primary.svg) | ![图形标](outputs/poor2ritch/01_logo/logo-icon.svg) | ![单色标](outputs/poor2ritch/01_logo/logo-monochrome.svg) |
+
+完整资产包见 [`outputs/poor2ritch/`](outputs/poor2ritch/README.md)。
 
 ## 快速开始
 
