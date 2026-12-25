@@ -1,7 +1,7 @@
 # poor2ritch · 交付清单
 
 > 关键字改名后的端到端生成与交付记录；后追加动态 Logo 资产。
-> 仓库：`guoshengfei/brand-kit-studio`（public / MIT）｜分支：`main`
+> 仓库：`guoshengfei/brandkit-cn`（public / MIT）｜分支：`main`
 
 ## 生成参数
 | 项目 | 值 |

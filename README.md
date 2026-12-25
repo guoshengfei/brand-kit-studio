@@ -1,8 +1,8 @@
-# brand-kit-studio · 品牌一条龙服务
+# brandkit-cn · 品牌一条龙服务
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg) ![NCL13--2026](https://img.shields.io/badge/NCL-13--2026-teal.svg)
 
-![brand-kit-studio 宣传横幅](assets/banner.svg)
+![brandkit-cn 宣传横幅](assets/banner.svg)
 
 > 输入一个关键字，自动生成 **Logo、广告语、宣传方式、商标申请、专利申请** 五类资产，并可一键提交到你的 GitHub 仓库。
 
@@ -28,7 +28,7 @@
 # 1. 仅生成到本地 outputs/<关键字>/
 python3 brand_kit.py generate "poor2ritch" --industry 精品咖啡 --tone 高端
 
-# 2. 生成并一键提交到仓库 brand-kit-studio
+# 2. 生成并一键提交到仓库 brandkit-cn
 python3 brand_kit.py run "poor2ritch" --industry 精品咖啡 --tone 高端
 
 # 3. 对已生成的资产包单独重新提交
@@ -45,7 +45,7 @@ python3 brand_kit.py publish "poor2ritch"
 | `--industry` | 行业 / 业务场景 | 空 |
 | `--tone` | 调性：`通用` / `高端` / `年轻` / `科技` / `温暖` | `通用` |
 | `--out` | 本地输出根目录 | `./outputs` |
-| `--owner` / `--repo` / `--branch` | 目标 GitHub 仓库 | `guoshengfei` / `brand-kit-studio` / `main` |
+| `--owner` / `--repo` / `--branch` | 目标 GitHub 仓库 | `guoshengfei` / `brandkit-cn` / `main` |
 | `--token` | GitHub 令牌 | 自动读取 `GITHUB_TOKEN` 或 `~/.git-credentials` |
 | `--no-toolkit` | 仅提交资产包，不提交工具包源码 | 关闭 |
 

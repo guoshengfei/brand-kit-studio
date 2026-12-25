@@ -1,8 +1,8 @@
-# brand-kit-studio · 差异化定位推广文案包（v2）
+# brandkit-cn · 差异化定位推广文案包（v2）
 
 > **定位口径（统一主线）**：不与 AI Logo 工具比拼视觉创意，而是占据「**中国本土合规 + 零依赖离线 + 申报材料闭环**」这一竞争稀疏的细分生态位。
 > 以下文案按各平台语气写好，可直接复制发布；`[...]` 处按实际情况替换。
-> 项目地址：https://github.com/guoshengfei/brand-kit-studio
+> 项目地址：https://github.com/guoshengfei/brandkit-cn
 
 ---
 
@@ -25,7 +25,7 @@
 
 **正文**：
 
-做一个品牌，最卡人的往往不是画 Logo，而是「名字定了之后，商标到底注册第几类、类似群选哪些、专利该怎么准备」。市面上 AI 生成 Logo 的工具很多，但几乎都不解决中国本土申报这一步，于是做了 `brand-kit-studio`。
+做一个品牌，最卡人的往往不是画 Logo，而是「名字定了之后，商标到底注册第几类、类似群选哪些、专利该怎么准备」。市面上 AI 生成 Logo 的工具很多，但几乎都不解决中国本土申报这一步，于是做了 `brandkit-cn`。
 
 它刻意**不和 AI 画图工具比视觉**，而是做「离线品牌建档 + 申报材料准备」：
 
@@ -40,7 +40,7 @@ python3 brand_kit.py run "你的关键字" --industry "精品咖啡" --tone "高
 
 定位说清楚：产出的是**结构化初稿与申报准备材料**，不构成法律意见，也不代为向国家知识产权局提交；正式申报仍需近似检索与备案代理人复核。想要更精细的视觉或故事，仓库附了 `prompts/ai_enhance.md` 供 AI 深化。
 
-MIT 许可，完整示例见 `outputs/poor2ritch`。欢迎 star / fork / 提 issue：https://github.com/guoshengfei/brand-kit-studio
+MIT 许可，完整示例见 `outputs/poor2ritch`。欢迎 star / fork / 提 issue：https://github.com/guoshengfei/brandkit-cn
 
 ---
 
@@ -60,7 +60,7 @@ MIT 许可，完整示例见 `outputs/poor2ritch`。欢迎 star / fork / 提 iss
 
 ## 3. 开源中国（OSChina）／ 掘金
 
-**标题**：[开源] brand-kit-studio：内置中国官方尼斯分类 NCL13-2026 的离线品牌建档 CLI（Python，零依赖）
+**标题**：[开源] brandkit-cn：内置中国官方尼斯分类 NCL13-2026 的离线品牌建档 CLI（Python，零依赖）
 
 **正文**：直接复用第 1 节 V2EX 正文，末尾补充「技术栈与结构」：
 
@@ -73,7 +73,7 @@ MIT 许可，完整示例见 `outputs/poor2ritch`。欢迎 star / fork / 提 iss
 
 ## 4. Reddit（r/opensource / r/Python）与 Hacker News
 
-**Title**: Show HN: brand-kit-studio – Offline brand-kit CLI with China's full Nice Classification (NCL13-2026) built in for trademark prep
+**Title**: Show HN: brandkit-cn – Offline brand-kit CLI with China's full Nice Classification (NCL13-2026) built in for trademark prep
 
 **Body**:
 
@@ -92,13 +92,13 @@ python3 brand_kit.py run "your-keyword" --industry "specialty coffee" --tone "pr
 
 Honest scope: outputs are drafts and filing guidance, not legal advice, and nothing is submitted to CNIPA automatically. MIT licensed.
 
-Repo: https://github.com/guoshengfei/brand-kit-studio
+Repo: https://github.com/guoshengfei/brandkit-cn
 
 ---
 
 ## 5. 短文案（微博 / X / 朋友圈 / 群分享）
 
-> 开源了个不拼画图、专治「商标第几类」的离线小工具 `brand-kit-studio`：内置中国官方尼斯分类 NCL13-2026 全量 12,517 条，输入行业词直接检索真实类别/类似群/项目编号；顺带生成 Logo（SVG 三态）、广告语、宣传方案与专利交底书模板。Python 标准库离线可跑，MIT 许可。欢迎 star 👉 https://github.com/guoshengfei/brand-kit-studio
+> 开源了个不拼画图、专治「商标第几类」的离线小工具 `brandkit-cn`：内置中国官方尼斯分类 NCL13-2026 全量 12,517 条，输入行业词直接检索真实类别/类似群/项目编号；顺带生成 Logo（SVG 三态）、广告语、宣传方案与专利交底书模板。Python 标准库离线可跑，MIT 许可。欢迎 star 👉 https://github.com/guoshengfei/brandkit-cn
 
 ---
 

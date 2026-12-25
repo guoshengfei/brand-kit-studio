@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-brand-kit-studio —— 关键词驱动的品牌一条龙资产生成器
+brandkit-cn —— 关键词驱动的品牌一条龙资产生成器
 
 输入一个关键字，即可产出：
   1. Logo（SVG 矢量：主标 / 图形标 / 单色标 + 设计规范）
@@ -15,8 +15,8 @@ brand-kit-studio —— 关键词驱动的品牌一条龙资产生成器
 
 用法示例：
   python3 brand_kit.py generate "星澜" --industry 精品咖啡 --tone 高端
-  python3 brand_kit.py publish  "星澜" --repo brand-kit-studio
-  python3 brand_kit.py run      "星澜" --repo brand-kit-studio
+  python3 brand_kit.py publish  "星澜" --repo brandkit-cn
+  python3 brand_kit.py run      "星澜" --repo brandkit-cn
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ from pathlib import Path
 from typing import Any
 
 BASE_DIR = Path(__file__).resolve().parent
-DEFAULT_REPO = "brand-kit-studio"
+DEFAULT_REPO = "brandkit-cn"
 DEFAULT_OWNER = "guoshengfei"
 
 # ---------------------------------------------------------------------------
@@ -278,7 +278,7 @@ def make_logo_spec(keyword: str, ds: dict[str, Any]) -> str:
     p = ds["palette"]
     return f"""# {keyword} · Logo 设计规范
 
-> 由 brand-kit-studio 基于关键字「{keyword}」程序化生成，可作为初稿交设计师深化后用于商标图样申报。
+> 由 brandkit-cn 基于关键字「{keyword}」程序化生成，可作为初稿交设计师深化后用于商标图样申报。
 
 ## 设计概念
 - **构图母题**：{ds['motif']}（{ {'orbit':'轨道与连接','prism':'棱镜与聚焦','wave':'流动与共生','leaf':'生长与自然','grid':'秩序与模块','emblem':'徽章与信赖'}[ds['motif']] }）
@@ -711,7 +711,7 @@ def build_assets(keyword: str, industry: str, tone: str, out_root: Path) -> Path
 
     readme = f"""# {keyword} · 品牌一条龙资产包
 
-> 由 **brand-kit-studio** 基于关键字「{keyword}」自动生成。
+> 由 **brandkit-cn** 基于关键字「{keyword}」自动生成。
 > 生成时间：{datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}
 > 行业：{industry or '未指定'} ｜ 调性：{tone}
 
@@ -794,7 +794,7 @@ def gh_api(method: str, path: str, token: str, body: dict[str, Any] | None = Non
     headers = {
         "Accept": "application/vnd.github+json",
         "Authorization": "Bearer " + token,
-        "User-Agent": "brand-kit-studio",
+        "User-Agent": "brandkit-cn",
         "X-GitHub-Api-Version": "2022-11-28",
     }
     if data is not None:

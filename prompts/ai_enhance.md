@@ -29,4 +29,4 @@
 约束：
 - 所有内容须基于中国法律法规与官方流程（国家知识产权局 CNIPA）。
 - 不要虚构官方费用、审查周期或成功案例；不确定处标注「以官方最新公告为准」。
-- 完成后运行 `python3 brand_kit.py publish "{关键字}"` 将整套资产提交至私人仓库 brand-kit-studio。
+- 完成后运行 `python3 brand_kit.py publish "{关键字}"` 将整套资产提交至仓库 brandkit-cn。

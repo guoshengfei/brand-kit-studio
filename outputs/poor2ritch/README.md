@@ -1,6 +1,6 @@
 # poor2ritch · 品牌一条龙资产包
 
-> 由 **brand-kit-studio** 基于关键字「poor2ritch」自动生成。
+> 由 **brandkit-cn** 基于关键字「poor2ritch」自动生成。
 > 生成时间：2026-12-24 09:55 UTC
 > 行业：未指定 ｜ 调性：通用
 

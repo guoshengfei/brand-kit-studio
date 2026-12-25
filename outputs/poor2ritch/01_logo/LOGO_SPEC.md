@@ -1,6 +1,6 @@
 # poor2ritch · Logo 设计规范
 
-> 由 brand-kit-studio 基于关键字「poor2ritch」程序化生成，可作为初稿交设计师深化后用于商标图样申报。
+> 由 brandkit-cn 基于关键字「poor2ritch」程序化生成，可作为初稿交设计师深化后用于商标图样申报。
 
 ## 设计概念
 - **构图母题**：emblem（徽章与信赖）
